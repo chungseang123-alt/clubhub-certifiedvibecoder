@@ -1,4 +1,6 @@
 # Conflicts · ITC Club Hub
+Version 1.0 · 2026-12-03 · Lead: Sok Chungseang (Scrum Master)
+
 ## C1 · Phone number: mandatory or optional
 - Positions:
   - Organiser: "Make the phone number mandatory; we must be able to call no-shows."
@@ -12,8 +14,8 @@
   - (c) Make phone number optional and email mandatory to recieve info and communicate
 - Decision: (C) 
 - Rationale: Phone number will remain mandatory, Student will be require to provide an email instead, personal or school email, to give organiser a way to notify, checkup on status, ask for reason of not showing up, and raating the event.
-- Requirements created or changed: December 2nd, 2026
-- Agreed by: <client>, <date>
+- Requirements created or changed: December 3rd, 2026
+- Agreed by: Agreed by Instructor/Client on 2026-12-03.
 ## C2 · Cancellation: free or clossed 48 hours before event
 - Positions:
   - Club president: "Let students cancel until the event starts; flexibility attracts people."
@@ -27,8 +29,8 @@
   - (c) Close cancellation 24 hours before event
 - Decision: (C)
 - Rationale: Lean toward option B however we change 48hours to 24 hours instead.
-- Requirements created or changed: December 2nd, 2026
-- Agreed by: <client>, <date>
+- Requirements created or changed: December 3rd, 2026
+- Agreed by: Agreed by Instructor/Client on 2026-12-03.
 ## C3 · Publish: allow free publish or require approval
 - Positions:
   - Administrator: "I want to approve every event before it becomes visible."
@@ -41,5 +43,5 @@
   - (b) No approval requirement
 - Decision: (A)
 - Rationale: Administrator must have to approve event publication before it is publish to prevent random, bad, troll event from being published.
-- Requirements created or changed: December 2nd, 2026
-- Agreed by: <client>, <date>
+- Requirements created or changed: December 3rd, 2026
+- Agreed by: Agreed by Instructor/Client on 2026-12-03.
