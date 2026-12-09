@@ -25,7 +25,7 @@ Interviewer: Oeung Keangheang · Notes: Seng Sarak and Pheng Sopheak· Time: Son
 9. 
 10. 
 ## Probing (3 min)
-11. "You said *quick*: how many seconds is quick?" What is an appropriate time for checkin to not stall
+11. "You said *quick*: how many seconds is quick?" What is an appropriate time for check-ins to not stall?
 12. Follow up on CSV formatting requirements and offline syncing behavior if possible.
 13. 
 14. 
