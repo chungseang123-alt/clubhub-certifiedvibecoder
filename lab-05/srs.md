@@ -276,52 +276,6 @@ Condition: Build and test on both operating systems.
 
 Source: Lab-02 QAS-06 · Verification: demonstration and test.
 
-**Privacy requirements**
-
-**PR-01 — Student ID**
-
-The system shall restrict Student ID visibility to the student, the hosting event's authorised organiser or club leader, and administrators.
-
-Retention: Student IDs in event rosters shall be anonymised 12 months after the academic year ends.
-
-Source: Lab-03 data inventory · Verification: access-control test and data inspection.
-
-**PR-02 — Student name and academic year**
-
-The system shall restrict student names and academic years to the student and the hosting club's authorised organiser or leader during active events.
-
-Retention: These details shall be deleted from event rosters 12 months after the event date.
-
-Source: Lab-03 data inventory · Verification: access-control test and data inspection.
-
-**PR-03 — Institutional email**
-
-The system shall restrict institutional email visibility to the student and administrators.
-
-Use: Institutional email shall be used for tickets and opted-in reminders and shall not be visible to event organisers.
-
-Retention: Institutional email shall be deleted within 30 days after graduation.
-
-Source: Lab-03 data inventory · Verification: access-control test and data inspection.
-
-**PR-04 — Phone numbers**
-
-The system shall not collect student phone numbers for event registration.
-
-Retention: Club leader contact numbers shall be visible only to administrators and deleted 30 days after leadership handover.
-
-Source: Lab-03 data inventory · Verification: data inspection.
-
-**PR-05 — Attendance records**
-
-The system shall restrict individual attendance records to the student and the hosting event's authorised organiser or president.
-
-Use: Administrators shall receive monthly attendance totals rather than individual attendance records.
-
-Retention: Individual attendance records shall be anonymised six months after the semester funding review.
-
-Source: Lab-03 data inventory · Verification: access-control test and data inspection.
-
 ### 3.7 Design constraints
 
 - The system shall be developed using C++20.
@@ -360,11 +314,6 @@ Every requirement shall be verified using the method listed below.
 | NFR-05 | Add a registration field and run regression tests. |
 | NFR-06 | Build and test on Windows and Ubuntu. |
 | NFR-07 | Disconnect and reconnect the network; compare saved and synchronised records. |
-| PR-01 | Inspect Student ID access permissions and anonymisation. |
-| PR-02 | Inspect name and academic-year permissions and deletion. |
-| PR-03 | Inspect email permissions and deletion. |
-| PR-04 | Inspect collected fields and club contact permissions. |
-| PR-05 | Inspect attendance permissions, reports and anonymisation. |
 
 ## 5 Appendices
 
