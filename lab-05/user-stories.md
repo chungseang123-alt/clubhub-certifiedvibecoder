@@ -10,7 +10,9 @@ Standard: Agile User Stories & Gherkin BDD
 | **US-01** | Approve a pending club |  Administrator | Must | 3 | FR-07 |
 | **US-02** | Publish a club event | Club Leader | Must | 5 | FR-07 |
 | **US-03** | Cancel an event registration | student | Must | 3 | FR-11 |
-
+| **US-04** | Register for an event | Student | TBD | TBD | FR-05 |
+| **US-05** | Browse upcoming events | Student | TBD | TBD | FR-01 |
+| **US-06** | Check in attendees at the door | Organiser | TBD | TBD | FR-13, FR-14 |
 ---
 
 ## 2. Detailed Stories & Gherkin Acceptance Scenarios
@@ -83,4 +85,87 @@ Scenario: Cancel just after the 24-hour deadline (23h 59m before start)
   When I cancel my registration at "2026-12-19 14:01"
   Then the cancellation is rejected with "Cannot cancel within 24 hours of event start"
   And my registration status remains Registered
+```
+### US-04 · Register for an event
+
+As a student, I want to register for an open future event using my student ID and academic year so that I can reserve a seat.
+
+Priority: Must
+
+Source: FR-05
+
+Size: To be discussed with team
+
+```gherkin
+Scenario: Successful registration for an open future event
+  Given Event "Bot Workshop" is in the future and has 5 open seats
+  When RegistrationService.registerStudent is called with Student ID "S2026001" for "Bot Workshop"
+  Then a Registration is created with RegistrationStatus "Registered"
+  And open seats for "Bot Workshop" decrease by 1
+
+Scenario: Event capacity cannot be exceeded
+  Given Event "Bot Workshop" is in the future and has 0 open seats
+  When RegistrationService.registerStudent is called with Student ID "S2026001" for "Bot Workshop"
+  Then registration is declined with "Event is full"
+
+Scenario: Student cannot register twice for the same event
+  Given Student "S2026001" already has RegistrationStatus "Registered" for "Bot Workshop"
+  When RegistrationService.registerStudent is called again with Student ID "S2026001" for "Bot Workshop"
+  Then registration is declined with "Already registered for this event"
+
+Scenario: Events in the past cannot be registered for
+  Given Event "Bot Workshop" start time is in the past
+  When RegistrationService.registerStudent is called with Student ID "S2026001" for "Bot Workshop"
+  Then registration is declined with "Cannot register for past events"
+```
+
+### US-05 · Browse upcoming events
+
+As a student, I want to browse approved upcoming events from every campus club on one page so that I can see event details, times, and open seats.
+
+Priority: Must
+
+Source: FR-01
+
+Size: To be discussed with team
+
+```gherkin
+Scenario: Upcoming approved events shown and past or unapproved events hidden
+  Given approved Event "Bot Workshop" starts tomorrow, "Old Seminar" started yesterday, and "Draft Event" is unapproved
+  When I browse upcoming events
+  Then I see "Bot Workshop"
+  And I do not see "Old Seminar" or "Draft Event"
+
+Scenario: No upcoming events available
+  Given no upcoming approved Events exist
+  When I browse upcoming events
+  Then I see "No upcoming events available"
+```
+
+### US-06 · Check in attendees at the door
+
+As an organiser, I want to scan a ticket or enter a student ID at the door and see live check-in counts against capacity so that entry is fast and accurate.
+
+Priority: Must
+
+Source: FR-13, FR-14
+
+Size: To be discussed with team
+
+```gherkin
+Scenario: Valid check-in updates status and live count
+  Given Student "S2026001" has RegistrationStatus "Registered" for "Bot Workshop"
+  When RegistrationService.checkIn is called for "S2026001" and "Bot Workshop"
+  Then RegistrationStatus becomes "CheckedIn"
+  And the live checked-in counter increases by 1
+
+Scenario: Duplicate or cancelled ticket rejected
+  Given Student "S2026001" already has RegistrationStatus "CheckedIn" or "Cancelled" for "Bot Workshop"
+  When RegistrationService.checkIn is called for "S2026001" and "Bot Workshop"
+  Then check-in is refused with a warning on the organiser's screen
+
+Scenario: Unregistered student rejected
+  Given Student "S2026999" has no active registration for "Bot Workshop"
+  When RegistrationService.checkIn is called for "S2026999" and "Bot Workshop"
+  Then check-in is refused with "Student not registered for this event"
 ```
