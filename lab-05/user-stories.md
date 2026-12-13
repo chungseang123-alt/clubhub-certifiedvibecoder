@@ -284,3 +284,33 @@ Scenario: Month with no events
 | **E** | Clear status transitions (`Registered` to `CheckedIn`) and duplicate checks make effort straightforward to estimate. |
 | **S** | Focused on door check-in and live count updates without mixing in post-event reporting. |
 | **T** | Distinct scenarios cover valid check-in, duplicate or cancelled tickets, and unregistered students. |
+
+### US-10 · Receive a digital confirmation ticket
+| Letter | Check |
+| :--- | :--- |
+| **I** | Can be tested independently with sample student and event records right after sign-up. |
+| **N** | Ticket layout and check-in code format can be adjusted while keeping core event details visible. |
+| **V** | Gives students immediate proof of registration and all details needed for door entry. |
+| **E** | Generating a ticket record on successful sign-up has a clear scope and is easy to estimate. |
+| **S** | Focused strictly on ticket generation and display without mixing in door scanning logic. |
+| **T** | Clear pass/fail scenarios verify ticket creation on sign-up and no ticket when the event is full. |
+
+### US-11 · Opt into and receive a 24-hour event reminder
+| Letter | Check |
+| :--- | :--- |
+| **I** | Can be tested independently using a mock clock and sample registration records. |
+| **N** | Notification channel (email or in-app) and message wording can be refined while keeping the 24-hour timing. |
+| **V** | Helps opted-in students remember upcoming events and reduces no-shows. |
+| **E** | Adding an opt-in flag and a 24-hour scheduled reminder job is straightforward to estimate. |
+| **S** | Scoped to opting in and sending a single 24-hour reminder, fitting comfortably in one sprint. |
+| **T** | Scenarios clearly verify that opted-in students get a reminder and non-opted-in students do not. |
+
+### US-12 · Save door check-ins offline and auto-sync
+| Letter | Check |
+| :--- | :--- |
+| **I** | Can be tested independently by simulating offline mode and reconnecting with sample check-in data. |
+| **N** | Local storage mechanism and sync retry interval can be adjusted while keeping offline check-in reliable. |
+| **V** | Keeps the door queue moving without interruption when campus Wi-Fi drops. |
+| **E** | Local queuing, duplicate checks, and auto-upload on reconnect are well-defined to estimate. |
+| **S** | Focused on offline storage and syncing for check-ins without altering post-event reporting. |
+| **T** | Scenarios verify local pending storage, automatic upload on reconnect, and offline duplicate blocking. |

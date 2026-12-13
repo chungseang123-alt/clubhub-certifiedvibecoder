@@ -1,0 +1,92 @@
+<!-- lab-05/prototype/index.html · open index.html#events -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Club Hub prototype</title>
+  <style>
+    body { font-family: sans-serif; padding: 1rem; }
+    section { display: none; max-width: 360px; padding: 1rem;
+              border: 1px solid #999; margin-bottom: 1rem; }
+    section:target { display: block; }
+    nav { margin-bottom: 1rem; }
+    a { color: #0055cc; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .btn { display: inline-block; padding: 0.4rem 0.8rem; border: 1px solid #333; background: #eee; color: #000; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#events">Upcoming Events</a> · 
+    <a href="#my-registrations">My Registrations</a>
+  </nav>
+
+  <!-- Screen 1: Event List -->
+  <section id="events">
+    <h1>Upcoming events</h1>
+    <p><a href="#event-e01">Arduino 101 · Thu 15 Oct 17:00 (3 left)</a></p>
+    <p><a href="#event-e02">Hackathon kickoff · Fri 16 Oct 14:00 · FULL</a></p>
+  </section>
+
+  <!-- Screen 2: Event Detail (Open) -->
+  <section id="event-e01">
+    <h2>Arduino 101</h2>
+    <p><strong>Club:</strong> Robotics Club</p>
+    <p><strong>Time:</strong> Thu 15 Oct 17:00 · Room F-201</p>
+    <p><strong>Availability:</strong> 3 places left</p>
+    <p>
+      <a class="btn" href="#confirm-e01">Register</a> 
+      <a href="#events">Back</a>
+    </p>
+  </section>
+
+  <!-- Screen 3: Full-Event State (Waiting List Offer) -->
+  <section id="event-e02">
+    <h2>Hackathon kickoff</h2>
+    <p><strong>Club:</strong> Coding Club</p>
+    <p><strong>Time:</strong> Fri 16 Oct 14:00 · Hall A</p>
+    <p><strong>Status:</strong> Event is FULL (0 places left)</p>
+    <p>
+      <a class="btn" href="#waitlist-confirm">Join waiting list</a> 
+      <a href="#events">Back</a>
+    </p>
+  </section>
+
+  <section id="waitlist-confirm">
+    <h2>Added to Waiting List</h2>
+    <p>You are #1 on the waiting list for <strong>Hackathon kickoff</strong>.</p>
+    <p><a href="#events">Back to events</a></p>
+  </section>
+
+  <!-- Screen 4: Confirmation -->
+  <section id="confirm-e01">
+    <h2>Registration Confirmed</h2>
+    <p><strong>Event:</strong> Arduino 101</p>
+    <p><strong>Room:</strong> F-201 · Thu 15 Oct 17:00</p>
+    <p><strong>Ticket Code:</strong> #ITC-2026-884</p>
+    <p>
+      <a href="#my-registrations">View My Registrations</a> · 
+      <a href="#events">Done</a>
+    </p>
+  </section>
+
+  <!-- Screen 5: My Registrations (with Cancel) -->
+  <section id="my-registrations">
+    <h2>My Registrations</h2>
+    <div style="border-top: 1px solid #ccc; padding-top: 0.5rem;">
+      <p><strong>Arduino 101</strong> · Thu 15 Oct 17:00</p>
+      <p>Status: Registered</p>
+      <p><a class="btn" href="#cancelled-e01">Cancel registration</a></p>
+    </div>
+    <p><a href="#events">Back to events</a></p>
+  </section>
+
+  <section id="cancelled-e01">
+    <h2>Registration Cancelled</h2>
+    <p>Your spot for <strong>Arduino 101</strong> has been released.</p>
+    <p><a href="#events">Back to events</a></p>
+  </section>
+
+</body>
+</html>
