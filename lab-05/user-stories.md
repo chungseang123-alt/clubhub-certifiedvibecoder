@@ -169,3 +169,37 @@ Scenario: Unregistered student rejected
   When RegistrationService.checkIn is called for "S2026999" and "Bot Workshop"
   Then check-in is refused with "Student not registered for this event"
 ```
+
+---
+
+## INVEST Check (Three Stories)
+
+### US-04 · Register for an event
+| Letter | Check |
+| :--- | :--- |
+| **I** | Can be tested independently with sample student and event records before reporting or attendance features are built. |
+| **N** | Form prompts and confirmation wording can be adjusted while keeping seat capacity, duplicate-registration, and future-event rules fixed. |
+| **V** | Lets students reserve seats for upcoming club events and receive clear feedback if an event is full or already joined. |
+| **E** | Straightforward validation and registration status updates make effort easy to estimate. |
+| **S** | Focused on a single event registration flow that fits comfortably in one sprint. |
+| **T** | Clear pass/fail scenarios cover open future registration, full event, duplicate registration, and past event. |
+
+### US-05 · Browse upcoming events
+| Letter | Check |
+| :--- | :--- |
+| **I** | Can be tested independently against sample event data without waiting for registration or check-in. |
+| **N** | Display layout and sorting options can be refined while keeping past and unapproved events hidden. |
+| **V** | Gives students one place to view approved upcoming events and open seats across clubs. |
+| **E** | Simple filtering on approval status and start time makes sizing clear. |
+| **S** | Scoped to browsing upcoming events so filtering and sorting stay lightweight for one sprint. |
+| **T** | Verifiable scenarios check that upcoming approved events appear while past or unapproved events and empty states behave as expected. |
+
+### US-06 · Check in attendees at the door
+| Letter | Check |
+| :--- | :--- |
+| **I** | Can be tested independently using sample registration records and check-in counts. |
+| **N** | Ticket input method (QR scan or Student ID entry) can be adapted while keeping duplicate and cancelled ticket rules intact. |
+| **V** | Speeds up door entry and displays live check-in numbers against event capacity. |
+| **E** | Clear status transitions (`Registered` to `CheckedIn`) and duplicate checks make effort straightforward to estimate. |
+| **S** | Focused on door check-in and live count updates without mixing in post-event reporting. |
+| **T** | Distinct scenarios cover valid check-in, duplicate or cancelled tickets, and unregistered students. |
