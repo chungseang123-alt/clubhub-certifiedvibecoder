@@ -57,7 +57,7 @@ Version 0.1 · 2026-12-09 · Team CertifiedVibeCoder
 ## Rejected or deferred needs
 | Need | Feature | Reason |
 |------|---------|--------|
-| N-12 | Student phone numbers for organisers to call no-shows | Rejected: Conflicts with the Lab-03 data inventory and exposes personal contact data; optional 24-hour reminders (`UR-05`) reduce no-shows instead. |
+| N-12 | Student phone numbers for organisers to call no-shows | Rejected: Conflicts with the Lab-03 data inventory and exposes personal contact data; optional 24-hour reminders (`UR-05`) reduce no-shows instead and use of email to contact instead.|
 | Deferred (Release 1) | Paid tickets and online payments | Deferred: Release 1 covers free campus club activities only, leaving payment processing out of scope. |
 | Deferred (Release 1) | In-app club and student chat | Deferred: Release 1 only delivers confirmation tickets and 24-hour reminders rather than live messaging. |
 | Deferred (Release 1) | Campus room booking | Deferred: Club leaders enter rooms already reserved through ITC's campus office rather than booking venues inside the app. |
