@@ -1,0 +1,29 @@
+req_id,source,story_ids,design_element,test_name,status
+FR-01,UR-01,US-05,TBD (Lab-06),EventCatalog_ShowsOnlyUpcomingApprovedEvents EventCatalog_ShowsMessageWhenEmpty,planned
+FR-02,UR-12,US-01,TBD (Lab-06),Club_ApproveSetsStatusApproved Club_RejectRequiresReason,planned
+FR-03,UR-07,US-02,TBD (Lab-06),Event_RejectsPublishFromPendingClub,planned
+FR-04,UR-07,US-02,TBD (Lab-06),Event_RejectsMissingOrInvalidDetails,planned
+FR-05,UR-02,US-04,TBD (Lab-06),RegistrationService_RegistersStudentForOpenEvent,planned
+FR-06,UR-02,US-04,TBD (Lab-06),RegistrationService_RejectsPastEvent,planned
+FR-07,UR-02,US-04,TBD (Lab-06),RegistrationService_RejectsWhenEventFull,planned
+FR-08,UR-02,US-04,TBD (Lab-06),RegistrationService_RejectsDuplicateRegistration,planned
+FR-09,UR-03,,TBD (Lab-06),Ticket_ContainsEventDetailsAndCheckInCode,gap
+FR-10,UR-05,,TBD (Lab-06),Reminder_SentOnlyToOptedInStudents,gap
+FR-11,UR-04,US-03,TBD (Lab-06),RegistrationService_CancelsBeforeDeadline,planned
+FR-12,UR-04,US-03,TBD (Lab-06),RegistrationService_RejectsCancelWithin24Hours,planned
+FR-13,UR-08,US-06,TBD (Lab-06),RegistrationService_CheckInSetsCheckedIn,planned
+FR-14,UR-08,US-06,TBD (Lab-06),RegistrationService_RejectsCheckInOfCancelledOrDuplicateTicket RegistrationService_RejectsCheckInOfUnregisteredStudent,planned
+FR-15,UR-10,,TBD (Lab-06),CheckInStore_SyncsOfflineRecordsOnReconnect,gap
+FR-16,UR-11 UR-13,US-08 US-09,TBD (Lab-06),AttendanceReport_ShowsCheckedInOfRegistered AttendanceReport_ShowsMonthlyTotalsPerClub,planned
+NFR-01,Lab-02 QAS-01,,TBD (Lab-06),Recovery_ResumesWithin30SecondsAfterFailure,gap
+NFR-02,Lab-02 QAS-02,US-06,TBD (Lab-06),CheckIn_Handles100RequestsWithinTwoSeconds,planned
+NFR-03,Lab-02 QAS-03,US-04,TBD (Lab-06),RegistrationCli_CompletesWithinThreeStepsAnd45Seconds,planned
+NFR-04,Lab-02 QAS-04,US-08,TBD (Lab-06),AttendanceAccess_DeniesAndLogsUnauthorisedRequests,planned
+NFR-05,Lab-02 QAS-05,,TBD (Lab-06),,gap
+NFR-06,Lab-02 QAS-06,,TBD (Lab-06),,gap
+NFR-07,Lab-02 N-07 N-11,,TBD (Lab-06),CheckInStore_KeepsEveryOfflineRecord,gap
+PR-01,Lab-03,,TBD (Lab-06),,gap
+PR-02,Lab-03,,TBD (Lab-06),,gap
+PR-03,Lab-03,,TBD (Lab-06),,gap
+PR-04,Lab-03,,TBD (Lab-06),,gap
+PR-05,Lab-03,US-08,TBD (Lab-06),AttendanceAccess_RestrictsRecordsToHostingOrganiser,planned
