@@ -170,7 +170,88 @@ Scenario: Unregistered student rejected
   Then check-in is refused with "Student not registered for this event"
 ```
 
----
+### US-07 · Register a club
+
+As a club leader, I want to register my club with a name, description and my student ID so that it can be reviewed and then publish events once approved.
+
+Priority: TBD
+
+Source: FR-10
+
+Size: To be discussed with team
+
+```gherkin
+Scenario: New club is created with Pending status
+  Given no club named "Robotics Club" exists
+  When I register "Robotics Club" with a description and my student ID "S2026010"
+  Then the club status is Pending
+  And the administrator sees "Robotics Club" in the pending approval list
+
+Scenario: Duplicate club name is rejected
+  Given a club named "Robotics Club" exists
+  When I register "Robotics Club" with a description and my student ID "S2026011"
+  Then the registration is rejected with "Club name already used"
+  And the number of clubs named "Robotics Club" remains 1
+
+Scenario: Missing student ID is rejected
+  Given no club named "Chess Club" exists
+  When I register "Chess Club" with a description and an empty student ID
+  Then the registration is rejected with "Student ID is required"
+  And no club named "Chess Club" is created
+```
+
+### US-08 · View attendance for an event
+
+As an organiser, I want to see how many registered students actually checked in for my event so that I can report the real turnout to my club.
+
+Priority: TBD
+
+Source: FR-14
+
+Size: To be discussed with team
+
+```gherkin
+Scenario: Attendance summary after check-in
+  Given "Bot Workshop" has 20 Registered students and 15 of them are CheckedIn
+  When I open the attendance page for "Bot Workshop"
+  Then I see "15 of 20 checked in"
+  And I see the 5 students who did not check in
+
+Scenario: Event with no check-ins yet
+  Given "Bot Workshop" has 20 Registered students and none are CheckedIn
+  When I open the attendance page for "Bot Workshop"
+  Then I see "0 of 20 checked in"
+
+Scenario: Organiser cannot view another club's attendance
+  Given "Chess Night" belongs to "Chess Club" and I organise events for "Robotics Club" only
+  When I open the attendance page for "Chess Night"
+  Then access is refused with "You can only view attendance for your own club's events"
+  And no student names are displayed
+```
+
+### US-09 · View the monthly activity report
+
+As an administrator, I want to see a monthly report of events and attendance across all clubs so that Student Affairs can see which clubs are active.
+
+Priority: TBD
+
+Source: FR-15
+
+Size: To be discussed with team
+
+```gherkin
+Scenario: Report for a month with activity
+  Given "Robotics Club" held 2 events in "2026-11" with 40 total check-ins
+  And "Chess Club" held 1 event in "2026-11" with 12 total check-ins
+  When I open the monthly report for "2026-11"
+  Then I see "Robotics Club: 2 events, 40 check-ins"
+  And I see "Chess Club: 1 event, 12 check-ins"
+
+Scenario: Month with no events
+  Given no club held an event in "2027-01"
+  When I open the monthly report for "2027-01"
+  Then I see "No events in this period"
+```
 
 ## INVEST Check (Three Stories)
 
