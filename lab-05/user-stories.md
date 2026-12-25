@@ -129,18 +129,7 @@ Source: FR-01
 
 Size: To be discussed with team
 
-```gherkin
-Scenario: Upcoming approved events shown and past or unapproved events hidden
-  Given approved Event "Bot Workshop" starts tomorrow, "Old Seminar" started yesterday, and "Draft Event" is unapproved
-  When I browse upcoming events
-  Then I see "Bot Workshop"
-  And I do not see "Old Seminar" or "Draft Event"
-
-Scenario: No upcoming events available
-  Given no upcoming approved Events exist
-  When I browse upcoming events
-  Then I see "No upcoming events available"
-```
+ 
 
 ### US-06 · Check in attendees at the door
 
