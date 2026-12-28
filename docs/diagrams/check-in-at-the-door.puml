@@ -1,0 +1,57 @@
+@startuml
+title Check-in at the door
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam ArrowColor #64748B
+
+skinparam activity {
+    BackgroundColor #F4F7FB
+    BorderColor #475569
+    DiamondBackgroundColor #FFF3CD
+    DiamondBorderColor #D69E36
+    StartColor #16A34A
+    EndColor #DC2626
+    BarColor #64748B
+}
+
+|#E8F1FF|Student|
+start
+:Arrive at event;
+:Show student ID;
+
+|#E8F8EE|Organiser|
+:Enter student ID and event ID;
+:Submit check-in request;
+
+|#F1EAFE|Club Hub|
+:Look up registration;
+
+if (Registered for this event?) then ([yes])
+    if (Already checked in?) then ([yes])
+        :Reject duplicate check-in;
+        |#E8F8EE|Organiser|
+        :Inform student already checked in;
+    else ([no])
+        |#F1EAFE|Club Hub|
+        fork
+            :Mark registration CheckedIn;
+        fork again
+            :Update attendance count;
+        end fork
+        :Complete check-in;
+        |#E8F8EE|Organiser|
+        :Confirm successful check-in;
+    endif
+else ([no])
+    :Reject check-in request;
+    |#E8F8EE|Organiser|
+    :Direct student to club desk;
+endif
+
+|#E8F1FF|Student|
+:Receive result;
+stop
+
+@enduml
