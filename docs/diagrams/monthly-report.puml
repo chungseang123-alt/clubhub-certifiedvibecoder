@@ -1,0 +1,30 @@
+@startuml
+title Monthly report
+actor "Administrator" as E1
+participant "CLI" as E2
+participant "ReportService" as E3
+participant "EventRepository" as E4
+participant "RegistrationRepository" as E5
+E1 -> E2 : report 2026-10
+activate E2
+E2 -> E3 : monthlyReport(year_month)
+activate E3
+E3 -> E4 : findByMonth(year_month)
+activate E4
+E4 --> E3 : List<Event>
+deactivate E4
+opt [no events this month]
+  E3 --> E2 : empty MonthlyReport
+  deactivate E3
+  E2 --> E1 : 'No events in this period'
+  deactivate E2
+end
+loop [for each event]
+  E3 -> E5 : findByEvent(event.id)
+  activate E5
+  E5 --> E3 : List<Registration>
+  deactivate E5
+end
+E3 --> E2 : MonthlyReport
+E2 --> E1 : formatted report table
+@enduml

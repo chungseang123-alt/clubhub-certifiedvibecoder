@@ -30,3 +30,5 @@
 | :--- | :--- | :--- |
 | 2026-12-28 | Lab-06 models, headers, state machine rules, tests, and exported diagrams created | Lab-06 |
 | 2026-12-28 | Added Club and Student domain code, updated Event and CMake, added domain tests, and drafted a provisional consistency review; all 12 tests passed | Task 3 progress; diagram review, generator comparison, Event ID alignment, and team header commits remain pending |
+| 2026-12-28 | Added Task 2 domain class diagram (`Club Hub domain classes`, version `Lab-06 v1.0`) and exported `.puml`/`.svg` to `docs/diagrams/` | Task 2 completed |
+| 2026-12-29 | Added Challenge notes (`lab-06/challenge/notes.md`) and exported `Monthly report` and `Monthly report classes` diagrams (`.svg`) | Challenge progress |
