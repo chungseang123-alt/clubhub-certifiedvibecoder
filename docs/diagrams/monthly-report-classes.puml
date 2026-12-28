@@ -1,0 +1,29 @@
+@startuml
+title Monthly report classes
+interface "RegistrationRepository" as E1 {
+  + findByEvent(eventId: int): List<Registration>
+}
+class "ReportService" as E2 {
+  + monthlyReport(month: year_month): MonthlyReport
+}
+class "MonthlyReport" as E3 {
+  - month: year_month
+  - activities: List<ClubActivity>
+  + totalEvents(): int
+  + totalCheckIns(): int
+}
+class "ClubActivity" as E4 {
+  - clubName: string
+  - eventCount: int
+  - registrationCount: int
+  - checkInCount: int
+  + attendanceRate(): double
+}
+interface "EventRepository" as E5 {
+  + findByMonth(month: year_month): List<Event>
+}
+E2 "1" --> "1" E1 : uses
+E2 ..> E3 : creates
+E3 "1" *-- "0..*" E4 : contains
+E2 "1" --> "1" E5 : uses
+@enduml
