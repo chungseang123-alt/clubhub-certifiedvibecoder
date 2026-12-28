@@ -29,3 +29,4 @@
 | Date | Change | Reason |
 | :--- | :--- | :--- |
 | 2026-12-28 | Lab-06 models, headers, state machine rules, tests, and exported diagrams created | Lab-06 |
+| 2026-12-28 | Added Club and Student domain code, updated Event and CMake, added domain tests, and drafted a provisional consistency review; all 12 tests passed | Task 3 progress; diagram review, generator comparison, Event ID alignment, and team header commits remain pending |
