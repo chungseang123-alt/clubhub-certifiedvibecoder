@@ -1,14 +1,16 @@
 # Lab 06 task 3: provisional consistency review
 
-The team page has no project and My diagrams is empty. The team diagram and its generated C++ skeleton are needed to verify this mapping. Rows are not yet checked.
+Compared against `docs/diagrams/club-hub-domain-classes.puml` and the submitted GIC version 1 snapshot. The live team diagram is not available in this account. Open mismatches remain; this review is not complete.
 
 | Model item | Code |
 |---|---|
 | Club | club.hpp: Club |
 | Club.id | id_ / id() |
 | Club.name | name_ / name() |
+| Club.description | description_ / description() |
 | Club.status | status_ / status() |
 | Club -> Event composition (0..*) | vector<Event> events_ / events() |
+| Club <-> Student membership (0..* each) | Club::memberStudentIds_ / memberStudentIds(); reverse lookup requires external search |
 | Club.approve, publish | approve(), publish(Event) |
 | Event | event.hpp: Event |
 | Event.id | string id_ / id() (brief says int; CSV uses E001) |
@@ -44,8 +46,9 @@ Existing Event also exposes hasStarted, parseTimePoint and formatTimePoint. Stud
 
 ## Generator comparison
 
-Pending: export C++ from the actual team class diagram and record two observed differences. The course describes pointer associations and optional-phone omissions as examples, not observations of this team diagram.
+The submitted GIC snapshot generated C++ in which Event stores vector<Registration*> registrations for the reverse association; production instead links each Registration by eventId_. The generator also omitted Student.phone, reporting that "string [0..1]" is not a C++ type; production uses optional<string> for this field.
 
 ## Build
 
 A clean build-lab06 was configured with locally cached GoogleTest and rapidcsv sources. CTest passed all 12 tests after integrating the teammate registration rules.
+A fresh build-task3-current using MinGW Makefiles and cached dependencies built successfully; CTest passed all 12 tests after the Club description change.

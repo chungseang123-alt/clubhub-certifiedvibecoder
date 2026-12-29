@@ -10,7 +10,10 @@ using namespace clubhub;
 using namespace std::chrono;
 
 TEST(Lab06Domain, ApprovedClubOwnsPublishedEvent) {
-    Club club(1, "Robotics");
+    Club club(1, "Robotics", "Hands-on robotics", {"S001", "S002"});
+    ASSERT_EQ(club.memberStudentIds().size(), 2u);
+    EXPECT_EQ(club.memberStudentIds().front(), "S001");
+    EXPECT_EQ(club.description(), "Hands-on robotics");
     Event event("E001", "Workshop", sys_seconds{seconds{100000}}, "Lab", 25, "Hands-on session");
     EXPECT_THROW(club.publish(event), std::logic_error);
     EXPECT_TRUE(club.events().empty());
