@@ -20,7 +20,7 @@ TEST(Lab06Domain, ApprovedClubOwnsPublishedEvent) {
     club.approve();
     club.publish(event);
     ASSERT_EQ(club.events().size(), 1u);
-    EXPECT_EQ(club.events().front().id(), "E001");
+    EXPECT_EQ(club.events().front().id(), 1);
     EXPECT_EQ(club.events().front().description(), "Hands-on session");
 }
 
@@ -41,4 +41,15 @@ TEST(Lab06Domain, CancellationCutoffAndCheckIn) {
 TEST(Lab06Domain, StudentPhoneIsOptional) {
     Student student("S001", "Dara", "dara@example.com");
     EXPECT_FALSE(student.phone().has_value());
+}
+
+
+TEST(Lab06Domain, EventIdMapping) {
+    const auto start = sys_seconds(seconds(100000));
+    EXPECT_EQ(Event("E002", "X", start, "L", 1).id(), 2);
+    EXPECT_EQ(Event(1000, "X", start, "L", 1).id(), Event("E1000", "X", start, "L", 1).id());
+    EXPECT_THROW(Event("E01", "X", start, "L", 1), std::invalid_argument);
+    EXPECT_THROW(Event("E0001", "X", start, "L", 1), std::invalid_argument);
+    EXPECT_THROW(Event("E999999999999999999", "X", start, "L", 1), std::invalid_argument);
+    EXPECT_THROW(Event(-1, "X", start, "L", 1), std::invalid_argument);
 }
