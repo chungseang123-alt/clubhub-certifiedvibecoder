@@ -14,11 +14,10 @@ using TimePoint = std::chrono::sys_seconds;
 class Event {
 public:
     // Throws std::invalid_argument when a field breaks a rule.
-    Event(int id, std::string title, TimePoint start,
+    Event(std::string id, std::string title, TimePoint start,
           std::string location, int capacity, std::string description = {});
-    Event(std::string id, std::string title, TimePoint start, std::string location, int capacity, std::string description = {});
 
-    int id() const noexcept { return id_; }
+    const std::string& id() const noexcept { return id_; }
     const std::string& title() const noexcept { return title_; }
     TimePoint start() const noexcept { return start_; }
     const std::string& location() const noexcept { return location_; }
@@ -30,7 +29,7 @@ public:
     bool isInPast(TimePoint now) const noexcept { return hasStarted(now); }
 
 private:
-    int id_;
+    std::string id_;
     std::string title_;
     TimePoint start_;
     std::string location_;

@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 certifiedvibecoder, ITC Club Hub contributors
 #include "clubhub/event.hpp"
-#include <charconv>
 
 #include <cctype>
 #include <iomanip>
@@ -10,19 +9,13 @@
 #include <utility>
 
 namespace clubhub {
-static int parseEventId(const std::string& value) {
-    if (value.size() < 4 || value[0] != 'E' || value[1] < '0' || value[1] > '9' || (value.size() > 4 && value[1] == '0')) throw std::invalid_argument("invalid event ID");
-    int result = 0;
-    const auto [end, ec] = std::from_chars(value.data() + 1, value.data() + value.size(), result);
-    if (ec != std::errc{} || end != value.data() + value.size()) throw std::invalid_argument("invalid event ID");
-    return result;
-}
-Event::Event(int id, std::string title, TimePoint start,
+
+Event::Event(std::string id, std::string title, TimePoint start,
              std::string location, int capacity, std::string description)
-    : id_(id), title_(std::move(title)), start_(start),
+    : id_{std::move(id)}, title_{std::move(title)}, start_{start},
       location_{std::move(location)}, capacity_{capacity}, description_{std::move(description)} {
-    if (id_ < 0) {
-        throw std::invalid_argument("id must be nonnegative");
+    if (id_.empty()) {
+        throw std::invalid_argument{"id must not be empty"};
     }
     if (title_.empty()) {
         throw std::invalid_argument{"title must not be empty"};
@@ -31,8 +24,6 @@ Event::Event(int id, std::string title, TimePoint start,
         throw std::invalid_argument{"capacity must be positive"};
     }
 }
-Event::Event(std::string id, std::string title, TimePoint start, std::string location, int capacity, std::string description)
-: Event(parseEventId(id), std::move(title), start, std::move(location), capacity, std::move(description)) {}
 
 TimePoint parseTimePoint(const std::string& text) {
     using namespace std::chrono;
